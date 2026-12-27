@@ -23,6 +23,7 @@ import type {
   SSMLSub,
 } from "../../types/SSMLNodes";
 import { ACRONYM_PATTERN, titleCaseAcronyms } from "./acronyms";
+import { numbersForSayAs } from "./numbers";
 
 /**
  * Modification to apply after tree traversal
@@ -51,11 +52,6 @@ const ABBREVIATIONS: Record<string, string> = {
   "i.e.": "that is",
   "vs.": "versus",
 };
-
-/**
- * Pattern to detect numbers (including formatted numbers)
- */
-const NUMBER_PATTERN = /\b\d+([,.]\d+)*\b/g;
 
 /**
  * Create an enhance processor plugin
@@ -302,9 +298,7 @@ function enhanceText(textNode: Text, options: EnhanceProcessorOptions): Node[] {
 
   // Process numbers
   if (options.formatNumbers) {
-    let match;
-    const regex = new RegExp(NUMBER_PATTERN);
-    while ((match = regex.exec(text)) !== null) {
+    for (const match of numbersForSayAs(text)) {
       const textChild: Text = { type: "text", value: match[0] };
       const sayAsNode: SSMLSayAs = {
         type: "ssmlSayAs",

@@ -86,6 +86,7 @@ Every setting is explained in the comments of the shipped profiles and of the te
 
 - Each file starts with `voiceProfile: 1`. A file in a newer format is refused with a clear message rather than misread.
 - With AWS Polly, Google Cloud and Azure Speech, headings and emphasis additionally get native pauses and stress (SSML).
+- Voice keeps percentages and per-mille values together (for example, `4.5%` and `3‰`) so the selected voice can read them in its own language.
 
 <!-- guide:footer -->
 
